@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow | Trip Completed</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body style="background: #0b0b0b;">
+    <div class="auth-container">
+        <div class="auth-card receipt-card">
+            <i class="ri-checkbox-circle-fill" style="font-size: 60px; color: #19c463;"></i>
+            <h2>You've Arrived!</h2>
+            <p style="margin-bottom: 10px;">Hope you enjoyed your ride</p>
+            
+            <div class="fare-display" id="finalFare">₹--</div>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px;">
+                <div>
+                    <span style="color: #b5b5b5; font-size: 14px;">Distance</span>
+                    <h4 style="font-size: 16px;" id="finalDist">--</h4>
+                </div>
+                <div>
+                    <span style="color: #b5b5b5; font-size: 14px;">Ride</span>
+                    <h4 style="font-size: 16px;" id="finalRide">Economy</h4>
+                </div>
+                <div>
+                    <span style="color: #b5b5b5; font-size: 14px;">Status</span>
+                    <h4 style="font-size: 16px; color: #19c463;">Completed ✓</h4>
+                </div>
+            </div>
+
+            <h4 style="margin-bottom: 15px;">Rate your driver</h4>
+            <div class="rating-stars">
+                <i class="ri-star-line"></i>
+                <i class="ri-star-line"></i>
+                <i class="ri-star-line"></i>
+                <i class="ri-star-line"></i>
+                <i class="ri-star-line"></i>
+            </div>
+            
+            <div>
+                <button type="button" class="main-btn btn-secondary" style="border: none; margin-bottom: 15px; width: 100%;" onclick="addTip()">Add a Tip</button>
+                <button type="button" class="main-btn" style="border: none; width: 100%;" onclick="saveTripAndGo()">Done</button>
+            </div>
+        </div>
+    </div>
+    <script src="javascript.js"></script>
+    <script>
+        // Populate real data from sessionStorage
+        const fare = sessionStorage.getItem('ride_fare') || '₹--';
+        const dist = sessionStorage.getItem('ride_dist') || '--';
+        const ride = sessionStorage.getItem('selected_ride_type') || 'Economy';
+        document.getElementById('finalFare').textContent = fare;
+        document.getElementById('finalDist').textContent = dist;
+        document.getElementById('finalRide').textContent = ride;
+
+        function addTip() {
+            const tip = prompt('Enter tip amount (₹):');
+            if (tip !== null && tip.trim() !== '') {
+                const amount = parseInt(tip.trim());
+                if (!isNaN(amount) && amount > 0) {
+                    const btn = document.querySelector('.btn-secondary');
+                    btn.textContent = `Tip Added: ₹${amount} ✓`;
+                    btn.style.background = '#19c463';
+                    btn.style.color = '#fff';
+                    btn.disabled = true;
+                } else {
+                    alert('Please enter a valid amount.');
+                }
+            }
+        }
+
+        function saveTripAndGo() {
+            const trip = {
+                pickup: sessionStorage.getItem('ride_pickup') || 'Unknown Pickup',
+                destination: sessionStorage.getItem('ride_dest') || 'Unknown Destination',
+                fare: fare,
+                distance: dist,
+                rideType: ride,
+                date: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+            };
+
+            // Get existing trips from localStorage or start with empty array
+            const trips = JSON.parse(localStorage.getItem('rideHistory') || '[]');
+            trips.unshift(trip); // add newest trip at top
+            localStorage.setItem('rideHistory', JSON.stringify(trips));
+
+            window.location.href = 'history.html';
+        }
+    </script>
+    <script>
+        // Simple star rating interaction
+        const stars = document.querySelectorAll('.rating-stars i');
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => {
+                stars.forEach((s, i) => {
+                    if(i <= index) {
+                        s.classList.remove('ri-star-line');
+                        s.classList.add('ri-star-fill');
+                        s.style.color = '#f1c40f';
+                    } else {
+                        s.classList.remove('ri-star-fill');
+                        s.classList.add('ri-star-line');
+                        s.style.color = '#444';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

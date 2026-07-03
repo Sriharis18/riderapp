@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow | Driver Sign Up</title>
+    <meta name="description" content="Sign up as a RideNow driver and start earning today.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 40px 36px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+        }
+        .auth-card input {
+            width: 100%;
+            height: 56px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            outline: none;
+            border-radius: 14px;
+            background: #161616;
+            color: white;
+            padding: 0 18px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        .auth-card input:focus {
+            border-color: #19c463;
+        }
+        .auth-card input::placeholder { color: #777; }
+
+        .input-group {
+            position: relative;
+        }
+        .input-group i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-65%);
+            color: #555;
+            font-size: 18px;
+            pointer-events: none;
+        }
+        .input-group input { padding-right: 44px; }
+
+        .main-btn {
+            width: 100%;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #19c463, #0ca650);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(25,196,99,0.4);
+        }
+        .main-btn:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+        .divider span { color: #555; font-size: 13px; }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #19c463;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            margin-top: 4px;
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            padding-left: 4px;
+        }
+        .success-banner {
+            display: none;
+            background: rgba(25,196,99,0.12);
+            border: 1px solid rgba(25,196,99,0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #19c463;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+
+        <!-- Back link -->
+        <div style="margin-bottom: 22px;">
+            <a href="index.html" style="color: #777; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s;"
+               onmouseover="this.style.color='#19c463'" onmouseout="this.style.color='#777'">
+                <i class="ri-arrow-left-line"></i> Back to Login
+            </a>
+        </div>
+
+        <!-- Logo -->
+        <div style="font-size: 30px; font-weight: 800; color: white; margin-bottom: 6px;">
+            Ride<span style="color:#19c463;">Now</span>
+            <span style="font-size: 16px; color: #b5b5b5; font-weight: 500;"> Driver</span>
+        </div>
+        <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 6px;">Create Driver Account</h2>
+        <p style="color: #777; font-size: 14px; margin-bottom: 28px;">Fill in your details to start earning</p>
+
+        <!-- Success Banner -->
+        <div class="success-banner" id="successBanner">
+            ✅ Account created! Redirecting to dashboard...
+        </div>
+
+        <!-- Signup Form -->
+        <form id="driverSignupForm" autocomplete="off" novalidate>
+
+            <p class="section-label">Personal Info</p>
+
+            <div class="input-group">
+                <input type="text" id="signupName" placeholder="Full Name" required autocomplete="off">
+                <i class="ri-user-line"></i>
+            </div>
+            <div id="nameError" class="error-msg" style="display:none;"></div>
+
+            <div class="input-group">
+                <input type="tel" id="signupPhone" placeholder="Phone Number" required autocomplete="off">
+                <i class="ri-phone-line"></i>
+            </div>
+            <div id="phoneError" class="error-msg" style="display:none;"></div>
+
+            <p class="section-label" style="margin-top: 4px;">Vehicle Info</p>
+
+            <div class="input-group">
+                <input type="text" id="signupVehicle" placeholder="Vehicle No. (e.g. KA-01-AB-1234)" required autocomplete="off">
+                <i class="ri-car-line"></i>
+            </div>
+            <div id="vehicleError" class="error-msg" style="display:none;"></div>
+
+            <div class="input-group">
+                <input type="text" id="signupVehicleModel" placeholder="Vehicle Model (e.g. Honda City)" required autocomplete="off">
+                <i class="ri-taxi-line"></i>
+            </div>
+
+            <p class="section-label" style="margin-top: 4px;">Security</p>
+
+            <div class="input-group">
+                <input type="password" id="signupPassword" placeholder="Create Password (min 6 chars)" required autocomplete="new-password">
+                <i class="ri-lock-line"></i>
+            </div>
+            <div id="passwordError" class="error-msg" style="display:none;"></div>
+
+            <div class="input-group">
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required autocomplete="new-password">
+                <i class="ri-shield-check-line"></i>
+            </div>
+            <div id="confirmPasswordError" class="error-msg" style="display:none;"></div>
+
+            <button type="submit" class="main-btn" id="signupBtn">
+                <i class="ri-user-add-line"></i> Create Account & Go Online
+            </button>
+        </form>
+
+        <div class="divider"><span>Already have an account?</span></div>
+
+        <a href="index.html">
+            <button type="button" class="main-btn" style="background: transparent; border: 1px solid rgba(25,196,99,0.5); color: #19c463;">
+                <i class="ri-login-box-line"></i> Login Instead
+            </button>
+        </a>
+
+    </div>
+</div>
+
+<script>
+    const API_URL = 'http://localhost:5000/api';
+
+    function showError(id, msg) {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+    function clearError(id) {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = ''; el.style.display = 'none'; }
+    }
+
+    document.getElementById('driverSignupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name            = document.getElementById('signupName').value.trim();
+        const phone           = document.getElementById('signupPhone').value.trim();
+        const vehicleNumber   = document.getElementById('signupVehicle').value.trim();
+        const vehicleModel    = document.getElementById('signupVehicleModel').value.trim();
+        const password        = document.getElementById('signupPassword').value;
+        const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+        // Clear previous errors
+        ['nameError','phoneError','vehicleError','passwordError','confirmPasswordError'].forEach(clearError);
+
+        let valid = true;
+
+        if (name.length < 2) {
+            showError('nameError', 'Please enter your full name.'); valid = false;
+        }
+        if (!/^\d{10}$/.test(phone)) {
+            showError('phoneError', 'Enter a valid 10-digit phone number.'); valid = false;
+        }
+        if (vehicleNumber.length < 4) {
+            showError('vehicleError', 'Enter a valid vehicle number.'); valid = false;
+        }
+        if (password.length < 6) {
+            showError('passwordError', 'Password must be at least 6 characters.'); valid = false;
+        }
+        if (password !== confirmPassword) {
+            showError('confirmPasswordError', 'Passwords do not match.'); valid = false;
+        }
+
+        if (!valid) return;
+
+        const btn = document.getElementById('signupBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ri-loader-4-line"></i> Creating Account...';
+
+        try {
+            const res = await fetch(`${API_URL}/driver/signup`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, phone, vehicleNumber, vehicleModel, password })
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+                localStorage.setItem('driverToken', data.token);
+                localStorage.setItem('driverInfo', JSON.stringify(data.driver));
+
+                document.getElementById('successBanner').style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'driver-dashboard.html';
+                }, 1200);
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="ri-user-add-line"></i> Create Account & Go Online';
+                // If driver already exists, show a helpful message
+                if (data.message && data.message.toLowerCase().includes('exist')) {
+                    showError('phoneError', 'This phone number is already registered. Try logging in.');
+                } else {
+                    alert(data.message || 'Signup failed. Please try again.');
+                }
+            }
+        } catch (err) {
+            console.error(err);
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ri-user-add-line"></i> Create Account & Go Online';
+            alert('Error connecting to server. Make sure the backend is running.');
+        }
+    });
+</script>
+</body>
+</html>

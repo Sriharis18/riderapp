@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow | Driver Login</title>
+    <meta name="description" content="Login to the RideNow Driver Portal.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 40px 36px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+        }
+        .auth-card input {
+            width: 100%;
+            height: 56px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            outline: none;
+            border-radius: 14px;
+            background: #161616;
+            color: white;
+            padding: 0 18px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+        .auth-card input:focus { border-color: #19c463; }
+        .auth-card input::placeholder { color: #777; }
+        .main-btn {
+            width: 100%;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #19c463, #0ca650);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .main-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(25,196,99,0.4); }
+        .main-btn.outline {
+            background: transparent;
+            border: 1px solid rgba(25,196,99,0.5);
+            color: #19c463;
+            margin-top: 12px;
+        }
+        .divider {
+            display: flex; align-items: center; gap: 12px; margin: 22px 0;
+        }
+        .divider::before, .divider::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.1); }
+        .divider span { color:#555; font-size:13px; }
+    </style>
+</head>
+<body style="background: #0b0b0b;">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div style="margin-bottom: 22px;">
+                <a href="../index.html" style="color: #777; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+                   onmouseover="this.style.color='#19c463'" onmouseout="this.style.color='#777'">
+                    <i class="ri-arrow-left-line"></i> Back to Passenger App
+                </a>
+            </div>
+
+            <div style="font-size: 30px; font-weight: 800; color: white; margin-bottom: 6px;">
+                Ride<span style="color:#19c463;">Now</span>
+                <span style="font-size: 16px; color: #b5b5b5; font-weight: 500;"> Driver</span>
+            </div>
+            <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 6px;">Welcome Back</h2>
+            <p style="color: #777; font-size: 14px; margin-bottom: 28px;">Login to your driver account</p>
+
+            <form id="driverAuthForm" autocomplete="off">
+                <input type="tel" id="driverPhone" placeholder="Phone Number" required autocomplete="off">
+                <input type="password" id="driverPassword" placeholder="Password" required autocomplete="current-password">
+                <button type="submit" class="main-btn" style="border: none;">
+                    <i class="ri-login-box-line"></i> Login & Go Online
+                </button>
+            </form>
+
+            <div class="divider"><span>New driver?</span></div>
+
+            <a href="signup.html">
+                <button type="button" class="main-btn outline">
+                    <i class="ri-user-add-line"></i> Create Driver Account
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <script src="driver.js"></script>
+</body>
+</html>

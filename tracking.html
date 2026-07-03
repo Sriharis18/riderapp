@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow | On Trip</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; }
+
+        #trackingMap {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0; background: #1a1a1a;
+        }
+        .leaflet-container { background: #1a1a1a !important; }
+
+        .app-header   { z-index: 1000 !important; }
+        .bottom-sheet { z-index:  900 !important; }
+        .sos-btn      { z-index: 1000 !important; }
+
+        /* GPS status */
+        #gpsStatus {
+            text-align: center; font-size: 12px;
+            color: #f1c40f;
+            background: rgba(241,196,15,0.1);
+            border-radius: 8px; padding: 7px 12px;
+            margin-bottom: 10px;
+        }
+
+        /* Live info bar */
+        .tracking-info-bar {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            background: rgba(25,196,99,0.1);
+            border: 1px solid rgba(25,196,99,0.3);
+            border-radius: 14px; padding: 14px 18px;
+            margin-bottom: 16px;
+        }
+        .t-eta  { font-size: 34px; font-weight: 800; color: #19c463; line-height: 1; }
+        .t-dist { font-size: 13px; color: #b5b5b5; margin-top: 4px; }
+
+        /* Pulse animation for GPS dot */
+        @keyframes pulse {
+            0%   { transform: scale(1);   opacity: 0.85; }
+            100% { transform: scale(3.5); opacity: 0;    }
+        }
+    </style>
+</head>
+<body style="background:#0b0b0b;">
+
+    <div id="trackingMap"></div>
+
+    <div class="app-header">
+        <a href="index.html" style="font-size:24px;font-weight:800;color:white;">
+            Ride<span style="color:#19c463;">Now</span>
+        </a>
+    </div>
+
+    <button class="sos-btn" onclick="alert('🚨 SOS sent! Emergency services alerted.')">
+        <i class="ri-alarm-warning-fill"></i>
+    </button>
+
+    <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <h3 style="text-align:center;margin-bottom:10px;">On Trip</h3>
+
+        <div id="gpsStatus">📡 Acquiring your GPS location…</div>
+
+        <div class="tracking-info-bar">
+            <div>
+                <div class="t-eta"  id="trackingETA">--</div>
+                <div class="t-dist" id="trackingDist">Calculating route…</div>
+            </div>
+            <i class="ri-navigation-fill" style="font-size:30px;color:#19c463;"></i>
+        </div>
+
+        <div class="location-inputs">
+            <div class="input-row">
+                <i class="ri-square-fill"></i>
+                <div style="padding-left:50px;padding-top:8px;">
+                    <h4 style="font-size:15px;margin-bottom:2px;" id="trackingDest">Loading…</h4>
+                    <p style="color:#b5b5b5;font-size:13px;">Destination</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-grid" style="margin-bottom:18px;">
+            <button id="shareBtn" class="main-btn btn-secondary" style="border:none;">
+                <i class="ri-share-forward-line"></i> Share
+            </button>
+            <button class="main-btn btn-secondary" style="border:none;"
+                onclick="alert('Music feature coming soon!')">
+                <i class="ri-music-2-line"></i> Music
+            </button>
+        </div>
+
+        <form action="completed.html" method="get">
+            <button type="submit" class="main-btn btn-secondary"
+                style="border:none;width:100%;font-size:12px;">Driver completing trip... (Click to skip)</button>
+        </form>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="javascript.js"></script>
+</body>
+</html>

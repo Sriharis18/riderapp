@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow | Ride History</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body style="background: #0b0b0b;">
+    <div class="app-header">
+        <a href="index.html" style="font-size: 24px; font-weight: 800; color: white;">Ride<span style="color: #19c463;">Now</span></a>
+        <div style="display: flex; gap: 20px;">
+            <a href="index.html" style="color: white; font-weight: 600;">Home</a>
+            <a href="booking.html" style="color: white; font-weight: 600;">Book a Ride</a>
+        </div>
+    </div>
+
+    <div class="history-container">
+        <h2 style="font-size: 32px; margin-bottom: 30px;">Your Trips</h2>
+
+        <div id="tripsList"></div>
+        <p id="noTrips" style="color: #b5b5b5; display: none;">No trips yet. Book your first ride!</p>
+    </div>
+    
+    <script>
+        const trips = JSON.parse(localStorage.getItem('rideHistory') || '[]');
+        const tripsList = document.getElementById('tripsList');
+        const noTrips = document.getElementById('noTrips');
+
+        if (trips.length === 0) {
+            noTrips.style.display = 'block';
+        } else {
+            trips.forEach(trip => {
+                const card = document.createElement('div');
+                card.className = 'history-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="history-date">${trip.date}</div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <i class="ri-checkbox-blank-circle-fill" style="color: #19c463;"></i>
+                            <span>${trip.pickup}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="ri-square-fill" style="color: #0099ff;"></i>
+                            <span>${trip.destination}</span>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="history-price">${trip.fare}</div>
+                        <div style="color: #b5b5b5; font-size: 14px;">${trip.rideType} • Completed</div>
+                    </div>
+                `;
+                tripsList.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>

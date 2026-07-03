@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow | Driver Found</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body style="background: #0b0b0b;">
+    <div class="map-placeholder"></div>
+    
+    <div class="app-header">
+        <a href="index.html" style="font-size: 24px; font-weight: 800; color: white;">Ride<span style="color: #19c463;">Now</span></a>
+    </div>
+
+    <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <h3 style="text-align: center; margin-bottom: 5px;">Driver is arriving</h3>
+        <p style="text-align: center; color: #19c463; font-weight: 600; margin-bottom: 25px;">3 mins away</p>
+        
+        <div class="driver-info">
+            <div class="driver-profile">
+                <!-- Using a placeholder avatar -->
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=19c463&color=fff" alt="Driver" id="driverAvatar">
+                <div>
+                    <h4 style="font-size: 18px;" id="driverName">John Doe</h4>
+                    <p style="color: #b5b5b5; font-size: 14px;"><i class="ri-star-fill" style="color: #f1c40f;"></i> <span id="driverRating">4.9</span> (<span id="driverTrips">1.2k trips</span>)</p>
+                </div>
+            </div>
+            <div class="car-info">
+                <h4 style="font-size: 16px;" id="driverCar">Toyota Prius</h4>
+                <div class="license-plate" id="driverPlate">XYZ-9876</div>
+            </div>
+        </div>
+
+        <div class="action-grid">
+            <button onclick="window.location.href='tel:+15551234567'" class="main-btn btn-secondary" style="border: none;"><i class="ri-phone-fill"></i> Call</button>
+            <button onclick="window.location.href='sms:+15551234567'" class="main-btn btn-secondary" style="border: none;"><i class="ri-message-2-fill"></i> Message</button>
+        </div>
+        
+        <form action="tracking.html" method="get" style="margin-top: 15px;">
+            <button type="submit" class="main-btn" style="border: none; margin-bottom: 15px; width: 100%; font-size:12px;">Driver arriving... (Click to board)</button>
+        </form>
+
+        <form action="booking.html" method="get">
+            <button type="submit" class="main-btn btn-danger" style="border: none; width: 100%;">Cancel Ride</button>
+        </form>
+    </div>
+    
+    <script src="javascript.js"></script>
+</body>
+</html>

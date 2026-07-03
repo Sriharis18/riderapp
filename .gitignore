@@ -1,0 +1,12 @@
+# Ignore generated and data files
+# Do not commit backend data files (e.g., MongoDB storage)
+backend/data/
+# Ignore lock files that may be created during runtime
+*.lock
+# Node modules (if present)
+node_modules/
+# OS generated files
+.DS_Store
+Thumbs.db
+# Environment files (if not intended for version control)
+backend/.env

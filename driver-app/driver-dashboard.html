@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideNow | Driver Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body style="background: #0b0b0b;">
+    <div class="app-header">
+        <a href="index.html" class="logo">Ride<span>Now</span> Driver</a>
+        <button id="logoutDriverBtn" style="background: transparent; border: none; color: white; font-size: 24px;"><i class="ri-logout-box-r-line"></i></button>
+    </div>
+
+    <div class="container" style="padding: 20px;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2 id="driverWelcome">Welcome, Driver</h2>
+            <p style="color: #b5b5b5;" id="driverVehicleDisplay">Vehicle: --</p>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 40px;">
+            <button id="toggleOnlineBtn" class="main-btn" style="width: 200px; height: 200px; border-radius: 50%; font-size: 24px; font-weight: 700; border: none; background: #333; color: white; box-shadow: 0 0 20px rgba(0,0,0,0.5); transition: all 0.3s ease;">
+                GO ONLINE
+            </button>
+            <p id="onlineStatusText" style="margin-top: 20px; font-weight: 600; color: #b5b5b5;">You are currently Offline</p>
+        </div>
+
+        <div id="pendingRidesContainer" style="display: none;">
+            <h3 style="margin-bottom: 15px;">Available Rides</h3>
+            <div id="ridesList">
+                <!-- Rides will be populated here -->
+                <p style="color: #b5b5b5; text-align: center;">Searching for rides...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="driver.js"></script>
+</body>
+</html>
