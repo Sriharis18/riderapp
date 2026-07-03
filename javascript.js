@@ -591,7 +591,7 @@ function saveRideData() {
 /* ================================================================
    BACKEND INTEGRATION (Auth & Booking)
    ================================================================ */
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://ridenow-backend-oe36.onrender.com/api';
 
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Signup Logic

@@ -6,8 +6,8 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const rideRoutes = require('./routes/rideRoutes');
 
-// Load env variables
-dotenv.config();
+// Load env variables from backend directory
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 

@@ -7,7 +7,7 @@ const VEHICLE_RATES = {
   suv: 35
 };
 const MOCK_DISTANCE = 8.5;
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://ridenow-backend-oe36.onrender.com/api';
 
 // Utility: Show Error Message
 function showError(inputId, message) {

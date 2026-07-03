@@ -7,7 +7,17 @@ let mongod;
 
 const connectDB = async () => {
   try {
-    // Use a fixed storage path so data persists across restarts
+    // If MONGODB_URI is provided in environment variables, use it directly.
+    // This connects to MongoDB Atlas or any real MongoDB server.
+    if (process.env.MONGODB_URI) {
+      console.log('Connecting to MongoDB Atlas / Remote Server...');
+      await mongoose.connect(process.env.MONGODB_URI);
+      console.log('Connected to MongoDB Successfully!');
+      return;
+    }
+
+    // Fallback for local development if MONGODB_URI is not set:
+    console.log('No MONGODB_URI found. Starting local memory server...');
     const dataDir = path.join(__dirname, '..', 'data');
     if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
@@ -20,19 +30,10 @@ const connectDB = async () => {
 
     const uri = mongod.getUri();
     await mongoose.connect(uri);
-    console.log('Connected to MongoDB Successfully!');
+    console.log('Connected to Local Memory MongoDB Successfully!');
   } catch (err) {
-    // Fallback: plain in-memory (no persistence) if wiredTiger fails
-    console.warn('Persistent DB failed, falling back to in-memory:', err.message);
-    try {
-      mongod = await MongoMemoryServer.create();
-      const uri = mongod.getUri();
-      await mongoose.connect(uri);
-      console.log('Connected to In-Memory MongoDB (fallback)');
-    } catch (e) {
-      console.error('Failed to connect to MongoDB:', e);
-      process.exit(1);
-    }
+    console.error('Failed to connect to MongoDB:', err);
+    process.exit(1);
   }
 };
 

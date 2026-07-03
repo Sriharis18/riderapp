@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://ridenow-backend-oe36.onrender.com/api';
 
 document.addEventListener('DOMContentLoaded', () => {
     // ── Driver LOGIN form (index.html) ─────────────────────────────────
